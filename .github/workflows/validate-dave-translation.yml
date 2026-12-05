@@ -1,6 +1,7 @@
 name: Validate Dave the Diver translation
 
 on:
+  workflow_dispatch:
   push:
     branches:
       - dave-the-diver-vietnamese
@@ -27,9 +28,9 @@ jobs:
       - name: Validate translation CSV when present
         shell: bash
         run: |
-          csv_path="DaveTheDiver/translation/DaveTheDiver_Vietnamese_Final.csv"
+          csv_path="DaveTheDiver/translation/DaveTheDiver_Vietnamese_Final_Validated.csv"
           if [[ -f "$csv_path" ]]; then
             python DaveTheDiver/tools/validate_translation.py "$csv_path"
           else
-            echo "::notice::Translation CSV is not committed yet; add it to $csv_path to enable validation."
+            echo "::notice::No translation CSV committed yet. Add the validated CSV to $csv_path to run the content checks."
           fi
