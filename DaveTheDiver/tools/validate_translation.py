@@ -10,9 +10,9 @@ from pathlib import Path
 
 REQUIRED = {"String ID", "English source", "Vietnamese draft", "Translation status"}
 PAIRED_TAGS = {"size", "color", "i", "b", "u", "s"}
-TAG = re.compile(r"<\\s*(/?)\\s*([A-Za-z][A-Za-z0-9_-]*)(?:\\s*=\\s*[^<>]*?)?\\s*(/?)>", re.I)
+TAG = re.compile(r"<\s*(/?)\s*([A-Za-z][A-Za-z0-9_-]*)(?:\s*=\s*[^<>]*?)?\s*(/?)>", re.I)
 PLACEHOLDER_PATTERNS = (
-    re.compile(r"\\{[^{}]+\\}"),
+    re.compile(r"\{[^{}]+\}"),
     re.compile(r"%[0-9.]*[sdif]"),
     re.compile(r"<JUDGEMENT>", re.I),
 )
@@ -78,9 +78,9 @@ def main() -> int:
         errors = paired_tag_errors(dst)
         if errors:
             bad_tags.append((sid, errors))
-        if "\\n" in dst or "\\r" in dst:
+        if "\n" in dst or "\r" in dst:
             newline_mismatch.append(sid)
-        if (src.count(r"\\n"), src.count(r"\\r")) != (dst.count(r"\\n"), dst.count(r"\\r")):
+        if (src.count(r"\n"), src.count(r"\r")) != (dst.count(r"\n"), dst.count(r"\r")):
             newline_mismatch.append(sid)
         for pattern in PLACEHOLDER_PATTERNS:
             if pattern.findall(src) != pattern.findall(dst):
