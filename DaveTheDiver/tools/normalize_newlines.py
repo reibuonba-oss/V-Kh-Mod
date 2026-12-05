@@ -32,14 +32,14 @@ def main() -> int:
     changed = 0
     for row in rows:
         value = row[COLUMN]
-        normalized = value.replace("\\r\\n", r"\\r\\n").replace("\\n", r"\\n").replace("\\r", r"\\r")
+        normalized = value.replace("\r\n", r"\r\n").replace("\n", r"\n").replace("\r", r"\r")
         if normalized != value:
             changed += 1
         row[COLUMN] = normalized
 
     destination.parent.mkdir(parents=True, exist_ok=True)
     with destination.open("w", encoding="utf-8-sig", newline="") as handle:
-        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\\n")
+        writer = csv.DictWriter(handle, fieldnames=fieldnames, lineterminator="\n")
         writer.writeheader()
         writer.writerows(rows)
     print(f"Rows read: {len(rows)}")
