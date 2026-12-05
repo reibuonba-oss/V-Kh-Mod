@@ -33,9 +33,9 @@ jobs:
       - name: Inspect bundle and export TextAssets
         shell: bash
         env:
-          DISPATCH_BUNDLE_PATH: \${{ github.event.inputs.bundle_path }}
+          DISPATCH_BUNDLE_PATH: ${{ github.event.inputs.bundle_path }}
         run: |
-          bundle_path="\${DISPATCH_BUNDLE_PATH:-DaveTheDiver/source/64d2459d60235611d7415e00bc4f7ef3.bundle}"
+          bundle_path="${DISPATCH_BUNDLE_PATH:-DaveTheDiver/source/64d2459d60235611d7415e00bc4f7ef3.bundle}"
           if [[ ! -f "$bundle_path" ]]; then
             echo "::notice::Source bundle not found at $bundle_path. Upload the original bundle to that path and rerun this workflow."
             exit 0
